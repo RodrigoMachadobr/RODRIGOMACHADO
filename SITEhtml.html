@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Fé e a Dor - Obra de Arte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .artwork-container {
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+        }
+        
+        .artwork-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .artwork-image::before {
+            content: "A Fé e a Dor";
+            position: absolute;
+            font-size: 48px;
+            font-weight: bold;
+            color: rgba(255,255,255,0.2);
+            transform: rotate(-15deg);
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .artwork-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .artwork-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .artwork-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .price-section {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pix-section {
+            text-align: center;
+            padding: 30px;
+            background: #f0f2f5;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .pix-button {
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,50,150,0.3);
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .pix-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,50,150,0.4);
+        }
+        
+        .pix-button:active {
+            transform: translateY(0);
+        }
+        
+        .pix-qr {
+            max-width: 200px;
+            margin: 20px auto;
+            display: none;
+        }
+        
+        .pix-qr img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pix-code {
+            font-family: 'Courier New', monospace;
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+            word-break: break-all;
+            display: none;
+        }
+        
+        .shipping-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .shipping-title {
+            font-size: 24px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .cep-calculator {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .cep-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .cep-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+        
+        .cep-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        
+        .calculate-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .calculate-button:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+        
+        .shipping-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .success {
+            color: #28a745;
+        }
+        
+        .error {
+            color: #dc3545;
+        }
+        
+        @media (max-width: 768px) {
+            .artwork-image {
+                height: 350px;
+            }
+            
+            .artwork-title {
+                font-size: 28px;
+            }
+            
+            .price-section {
+                font-size: 24px;
+            }
+            
+            .artwork-container {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .artwork-image {
+                height: 250px;
+            }
+            
+            .artwork-title {
+                font-size: 24px;
+            }
+            
+            .cep-input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="artwork-container">
+            <!-- 1) Foto grande da obra 'A Fé e a Dor' -->
+            <div class="artwork-image">
+                <!-- Placeholder para a imagem da obra -->
+            </div>
+            
+            <!-- 2) Descrição -->
+            <div class="artwork-details">
+                <h1 class="artwork-title">A Fé e a Dor</h1>
+                <div class="artwork-description">
+                    <p>"A Fé e a Dor" é uma obra que explora a dualidade humana através de cores vibrantes e formas abstratas. Criada com técnica mista sobre tela, esta peça representa a jornada interior onde a fé e o sofrimento coexistem em harmonia tensa.</p>
+                    <p>A artista utiliza pinceladas vigorosas e camadas profundas para transmitir a complexidade das emoções humanas. Os tons de azul profundo simbolizam a fé inabalável, enquanto os vermelhos intensos representam a dor transformadora.</p>
+                    <p>Medidas: 80cm x 100cm<br>
+                    Técnica: Acrílica e óleo sobre tela<br>
+                    Ano: 2024<br>
+                    Autenticidade: Certificado de autenticidade incluso</p>
+                </div>
+                
+                <!-- 3) Preço R$100 -->
+                <div class="price-section">
+                    R$ 100,00
+                </div>
+                
+                <!-- 4) Botão 'Gerar PIX' -->
+                <div class="pix-section">
+                    <button class="pix-button" id="generatePix">Gerar PIX</button>
+                    <div class="pix-qr" id="pixQr">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=PIX12345678901234567890" alt="QR Code PIX">
+                    </div>
+                    <div class="pix-code" id="pixCode">
+                        <p>Copie o código PIX:</p>
+                        <p>00020126580014br.gov.bcb.pix0136123e4567-e89b-12d3-a456-4266554400005204000053039865404100.005802BR5913NOME DO ARTISTA6009SAO PAULO6233052912345678901234567890123456789063041D3F</p>
+                    </div>
+                </div>
+                
+                <!-- 5) Calculadora de frete por CEP -->
+                <div class="shipping-section">
+                    <h2 class="shipping-title">Calcular Frete</h2>
+                    <div class="cep-calculator">
+                        <div class="cep-input-group">
+                            <input type="text" class="cep-input" id="cepInput" placeholder="Digite seu CEP" maxlength="9">
+                            <button class="calculate-button" id="calculateButton">Calcular</button>
+                        </div>
+                        <div class="shipping-result" id="shippingResult"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para formatar CEP
+        document.getElementById('cepInput').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 5) {
+                value = value.replace(/^(\d{5})(\d)/, '$1-$2');
+            }
+            e.target.value = value;
+        });
+
+        // Função para calcular frete (simulada)
+        document.getElementById('calculateButton').addEventListener('click', function() {
+            const cepInput = document.getElementById('cepInput');
+            const shippingResult = document.getElementById('shippingResult');
+            const cep = cepInput.value.replace(/\D/g, '');
+            
+            shippingResult.style.display = 'block';
+            shippingResult.innerHTML = '';
+            
+            if (cep.length !== 8) {
+                shippingResult.textContent = 'CEP inválido! Digite 8 dígitos.';
+                shippingResult.className = 'shipping-result error';
+                return;
+            }
+            
+            // Simular cálculo de frete com base no CEP
+            let freightValue = 0;
+            const cepStart = parseInt(cep.substring(0, 2));
+            
+            // Lógica simplificada de frete por região
+            if (cepStart >= 10 && cepStart <= 35) {
+                freightValue = 25.00; // Sudeste
+            } else if (cepStart >= 36 && cepStart <= 65) {
+                freightValue = 35.00; // Centro-Oeste e parte do Nordeste
+            } else if (cepStart >= 66 && cepStart <= 89) {
+                freightValue = 45.00; // Norte e Nordeste
+            } else if (cepStart >= 90 && cepStart <= 99) {
+                freightValue = 30.00; // Sul
+            } else {
+                freightValue = 40.00; // Outras regiões
+            }
+            
+            // Adicionar variação aleatória para realismo
+            const randomVariation = Math.random() * 5;
+            freightValue = parseFloat((freightValue + randomVariation).toFixed(2));
+            
+            shippingResult.innerHTML = `
+                <p>Frete para CEP ${cepInput.value}:</p>
+                <p class="success">R$ ${freightValue.toFixed(2)}</p>
+                <p style="font-size: 16px; margin-top: 10px; color: #666;">
+                    Entrega em 3-5 dias úteis após confirmação do pagamento
+                </p>
+            `;
+            shippingResult.className = 'shipping-result success';
+        });
+
+        // Função para gerar PIX (simulada)
+        document.getElementById('generatePix').addEventListener('click', function() {
+            const pixQr = document.getElementById('pixQr');
+            const pixCode = document.getElementById('pixCode');
+            const button = this;
+            
+            // Alternar visibilidade
+            if (pixQr.style.display === 'block') {
+                pixQr.style.display = 'none';
+                pixCode.style.display = 'none';
+                button.textContent = 'Gerar PIX';
+                button.style.background = 'linear-gradient(45deg, #00d2ff, #3a7bd5)';
+            } else {
+                pixQr.style.display = 'block';
+                pixCode.style.display = 'block';
+                button.textContent = 'PIX Gerado!';
+                button.style.background = 'linear-gradient(45deg, #00c853, #1de9b6)';
+                
+                // Simular confirmação automática após 10 segundos
+                setTimeout(() => {
+                    alert('Pagamento via PIX recebido com sucesso!\n\nObrigado pela sua compra!\nEntraremos em contato para confirmar os detalhes de entrega.');
+                }, 10000);
+            }
+        });
+
+        // Permitir calcular frete ao pressionar Enter
+        document.getElementById('cepInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('calculateButton').click();
+            }
+        });
+    </script>
+</body>
+</html>
